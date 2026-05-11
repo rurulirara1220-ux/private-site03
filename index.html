@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>四柱推命 - Future Destiny</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Segoe UI',sans-serif;
+    }
+
+    body{
+        background:#050816;
+        color:#fff;
+        overflow-x:hidden;
+        background-image:
+        radial-gradient(circle at top left,#1d2a68 0%,transparent 30%),
+        radial-gradient(circle at bottom right,#00d4ff22 0%,transparent 30%);
+    }
+
+    header{
+        text-align:center;
+        padding:60px 20px 40px;
+    }
+
+    header h1{
+        font-size:3rem;
+        color:#00e1ff;
+        text-shadow:0 0 20px #00e1ff;
+        margin-bottom:15px;
+    }
+
+    header p{
+        color:#aaa;
+        font-size:1.1rem;
+    }
+
+    .container{
+        max-width:1000px;
+        margin:auto;
+        padding:20px;
+    }
+
+    .card{
+        background:rgba(255,255,255,0.05);
+        border:1px solid rgba(0,225,255,0.3);
+        border-radius:20px;
+        padding:30px;
+        margin-bottom:30px;
+        backdrop-filter: blur(12px);
+        box-shadow:0 0 30px rgba(0,225,255,0.1);
+    }
+
+    .card h2{
+        color:#00e1ff;
+        margin-bottom:25px;
+        font-size:1.5rem;
+    }
+
+    .form-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+        gap:20px;
+    }
+
+    label{
+        display:block;
+        margin-bottom:8px;
+        color:#aaa;
+    }
+
+    input,select{
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#0d132d;
+        color:white;
+        border:1px solid #00e1ff55;
+    }
+
+    button{
+        margin-top:30px;
+        width:100%;
+        padding:15px;
+        border:none;
+        border-radius:15px;
+        background:linear-gradient(90deg,#00e1ff,#6f7dff);
+        color:white;
+        font-size:1rem;
+        cursor:pointer;
+        transition:0.3s;
+        font-weight:bold;
+    }
+
+    button:hover{
+        transform:translateY(-2px);
+        box-shadow:0 0 20px #00e1ff;
+    }
+
+    .result-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:20px;
+    }
+
+    .result-box{
+        background:#0d132d;
+        padding:20px;
+        border-radius:15px;
+        border:1px solid #00e1ff33;
+    }
+
+    .result-box h3{
+        color:#00e1ff;
+        margin-bottom:15px;
+    }
+
+    .fortune-table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:15px;
+    }
+
+    .fortune-table td,
+    .fortune-table th{
+        border:1px solid #00e1ff33;
+        padding:10px;
+        text-align:center;
+    }
+
+    .balance-bar{
+        height:14px;
+        border-radius:10px;
+        margin-bottom:12px;
+        background:#111;
+        overflow:hidden;
+    }
+
+    .balance-fill{
+        height:100%;
+        background:linear-gradient(90deg,#00e1ff,#6f7dff);
+    }
+
+    footer{
+        text-align:center;
+        color:#666;
+        padding:40px 20px;
+    }
+
+    @media(max-width:768px){
+        header h1{
+            font-size:2rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>FUTURE DESTINY</h1>
+    <p>近未来型 四柱推命システム</p>
+</header>
+
+<div class="container">
+
+    <!-- 入力フォーム -->
+    <div class="card">
+        <h2>出生情報入力</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>生年月日</label>
+                <input type="date" id="birthdate">
+            </div>
+
+            <div>
+                <label>出生時刻</label>
+                <input type="time" id="birthtime">
+            </div>
+
+            <div>
+                <label>性別</label>
+                <select id="gender">
+                    <option>男性</option>
+                    <option>女性</option>
+                </select>
+            </div>
+
+            <div>
+                <label>出生地（都道府県）</label>
+                <select id="prefecture">
+                    <option>北海道</option>
+                    <option>青森県</option>
+                    <option>岩手県</option>
+                    <option>宮城県</option>
+                    <option>秋田県</option>
+                    <option>山形県</option>
+                    <option>福島県</option>
+                    <option>茨城県</option>
+                    <option>栃木県</option>
+                    <option>群馬県</option>
+                    <option>埼玉県</option>
+                    <option>千葉県</option>
+                    <option>東京都</option>
+                    <option>神奈川県</option>
+                    <option>新潟県</option>
+                    <option>富山県</option>
+                    <option>石川県</option>
+                    <option>福井県</option>
+                    <option>山梨県</option>
+                    <option>長野県</option>
+                    <option>岐阜県</option>
+                    <option>静岡県</option>
+                    <option>愛知県</option>
+                    <option>三重県</option>
+                    <option>滋賀県</option>
+                    <option>京都府</option>
+                    <option>大阪府</option>
+                    <option>兵庫県</option>
+                    <option>奈良県</option>
+                    <option>和歌山県</option>
+                    <option>鳥取県</option>
+                    <option>島根県</option>
+                    <option>岡山県</option>
+                    <option>広島県</option>
+                    <option>山口県</option>
+                    <option>徳島県</option>
+                    <option>香川県</option>
+                    <option>愛媛県</option>
+                    <option>高知県</option>
+                    <option>福岡県</option>
+                    <option>佐賀県</option>
+                    <option>長崎県</option>
+                    <option>熊本県</option>
+                    <option>大分県</option>
+                    <option>宮崎県</option>
+                    <option>鹿児島県</option>
+                    <option>沖縄県</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button onclick="generateFortune()">
+            命式を解析する
+        </button>
+    </div>
+
+    <!-- 結果 -->
+    <div class="card" id="resultSection" style="display:none;">
+        <h2>解析結果</h2>
+
+        <table class="fortune-table">
+            <tr>
+                <th>柱</th>
+                <th>天干</th>
+                <th>地支</th>
+            </tr>
+            <tr>
+                <td>年柱</td>
+                <td>甲</td>
+                <td>子</td>
+            </tr>
+            <tr>
+                <td>月柱</td>
+                <td>丙</td>
+                <td>辰</td>
+            </tr>
+            <tr>
+                <td>日柱</td>
+                <td>庚</td>
+                <td>午</td>
+            </tr>
+            <tr>
+                <td>時柱</td>
+                <td>壬</td>
+                <td>申</td>
+            </tr>
+        </table>
+
+        <br><br>
+
+        <div class="result-grid">
+
+            <div class="result-box">
+                <h3>五行バランス</h3>
+
+                木
+                <div class="balance-bar">
+                    <div class="balance-fill" style="width:70%"></div>
+                </div>
+
+                火
+                <div class="balance-bar">
+                    <div class="balance-fill" style="width:45%"></div>
+                </div>
+
+                土
+                <div class="balance-bar">
+                    <div class="balance-fill" style="width:90%"></div>
+                </div>
+
+                金
+                <div class="balance-bar">
+                    <div class="balance-fill" style="width:55%"></div>
+                </div>
+
+                水
+                <div class="balance-bar">
+                    <div class="balance-fill" style="width:30%"></div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>性格診断</h3>
+                <p>
+                    強い責任感と行動力を持つタイプ。<br><br>
+                    未来志向で独創性が高く、
+                    リーダー気質があります。
+                </p>
+            </div>
+
+            <div class="result-box">
+                <h3>適職</h3>
+                <p>
+                    ・IT業界<br>
+                    ・経営者<br>
+                    ・デザイナー<br>
+                    ・マーケティング<br>
+                    ・研究職
+                </p>
+            </div>
+
+            <div class="result-box">
+                <h3>恋愛傾向</h3>
+                <p>
+                    一途で深い愛情を持つタイプ。<br><br>
+                    精神的なつながりを
+                    重視します。
+                </p>
+            </div>
+
+            <div class="result-box">
+                <h3>ラッキーカラー</h3>
+                <p style="font-size:1.3rem;">
+                    ネオンブルー
+                </p>
+            </div>
+
+            <div class="result-box">
+                <h3>大運</h3>
+                <p>
+                    20代：挑戦期<br>
+                    30代：飛躍期<br>
+                    40代：安定期<br>
+                    50代：成功期
+                </p>
+            </div>
+
+            <div class="result-box">
+                <h3>年運（2026）</h3>
+                <p>
+                    新しい挑戦に追い風が吹く年。<br><br>
+                    人間関係が運気向上の鍵になります。
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 FUTURE DESTINY
+</footer>
+
+<script>
+function generateFortune(){
+
+    const birthdate = document.getElementById("birthdate").value;
+    const birthtime = document.getElementById("birthtime").value;
+
+    if(!birthdate || !birthtime){
+        alert("生年月日と出生時刻を入力してください");
+        return;
+    }
+
+    // 本来はここで四柱推命計算APIやロジックを実装
+    // 現在はデモ表示
+
+    document.getElementById("resultSection").style.display = "block";
+
+    window.scrollTo({
+        top:document.getElementById("resultSection").offsetTop - 30,
+        behavior:"smooth"
+    });
+}
+</script>
+
+</body>
+</html>
